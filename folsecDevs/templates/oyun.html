@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taş Kağıt Makas Oyunu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>Taş Kağıt Makas Oyunu</h1>
+    <form action="/oyun" method="post">
+        <label for="secim">Birini seç:</label>
+        <select name="secim" id="secim">
+            <option value="taş">Taş</option>
+            <option value="kağıt">Kağıt</option>
+            <option value="makas">Makas</option>
+        </select>
+        <button type="submit">Gönder</button>
+    </form>
+
+    {% if sonuc %}
+    <h2>Sonuç:</h2>
+    <p>Senin seçimin: {{ kullanici_secimi }}</p>
+    <p>Bilgisayarın seçimi: {{ bilgisayar_secimi }}</p>
+    <p>{{ sonuc }}</p>
+    <p>Senin puanın: {{ senin_puanin }}</p>
+    <p>Bilgisayarın puanı: {{ bilgisayar_puani }}</p>
+    {% endif %}
+
+    <a href="/">Ana sayfaya dön</a>
+</body>
+
+</html>

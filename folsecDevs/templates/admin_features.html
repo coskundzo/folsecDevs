@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Özellik Yönetimi - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Özellik Yönetimi</h2>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary mb-3">← Admin Panel'e Dön</a>
+
+    <!-- Mevcut Özellikleri Düzenle -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Mevcut Özellikleri Düzenle</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_features_update') }}" enctype="multipart/form-data">
+                <div class="row">
+                    {% for feature in features %}
+                    <div class="col-md-6 mb-4">
+                        <div class="border p-3 rounded">
+                            <h6>Özellik {{ feature.order }}</h6>
+                            <input type="hidden" name="feature_id_{{ loop.index }}" value="{{ feature.id }}">
+
+                            <div class="mb-3">
+                                <label class="form-label">Başlık:</label>
+                                <input type="text" class="form-control" name="feature_title_{{ loop.index }}"
+                                    value="{{ feature.title }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama:</label>
+                                <textarea class="form-control" name="feature_description_{{ loop.index }}"
+                                    rows="3">{{ feature.description }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Sıra:</label>
+                                <input type="number" class="form-control" name="feature_order_{{ loop.index }}"
+                                    value="{{ feature.order }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mevcut İkon:</label><br>
+                                <img src="{{ url_for('static', filename=feature.icon_url) }}" class="img-thumbnail"
+                                    style="max-width: 80px;">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Yeni İkon:</label>
+                                <input type="file" class="form-control" name="feature_icon_{{ loop.index }}"
+                                    accept="image/*">
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="feature_active_{{ loop.index }}"
+                                    {% if feature.active %}checked{% endif %}>
+                                <label class="form-check-label">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-warning">Özellikleri Güncelle</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Yeni Özellik Ekle -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Yeni Özellik Ekle</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_features_add') }}" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Başlık:</label>
+                            <input type="text" class="form-control" name="new_title" placeholder="Özellik başlığı"
+                                required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Sıra:</label>
+                            <input type="number" class="form-control" name="new_order" placeholder="Sıra numarası"
+                                min="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Açıklama:</label>
+                    <textarea class="form-control" name="new_description" rows="3" placeholder="Özellik açıklaması"
+                        required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">İkon Seç:</label>
+                    <input type="file" class="form-control" name="new_icon" accept="image/*" required>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="new_active" checked>
+                        <label class="form-check-label">Aktif</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Özellik Ekle</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

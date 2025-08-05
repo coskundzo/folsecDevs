@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Gelişmiş Özellik Yönetimi - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Gelişmiş Özellik Yönetimi</h2>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary mb-3">← Admin Panel'e Dön</a>
+
+    <!-- Mevcut Gelişmiş Özellikleri Düzenle -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Mevcut Gelişmiş Özellikleri Düzenle</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_advanced_features_update') }}">
+                <div class="row">
+                    {% for advanced_feature in advanced_features %}
+                    <div class="col-md-6 mb-4">
+                        <div class="border p-3 rounded">
+                            <h6>Gelişmiş Özellik {{ advanced_feature.order }}</h6>
+                            <input type="hidden" name="advanced_feature_id_{{ loop.index }}"
+                                value="{{ advanced_feature.id }}">
+
+                            <div class="mb-3">
+                                <label class="form-label">Başlık:</label>
+                                <input type="text" class="form-control" name="advanced_feature_title_{{ loop.index }}"
+                                    value="{{ advanced_feature.title }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama:</label>
+                                <textarea class="form-control" name="advanced_feature_description_{{ loop.index }}"
+                                    rows="3">{{ advanced_feature.description }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Sıra:</label>
+                                <input type="number" class="form-control" name="advanced_feature_order_{{ loop.index }}"
+                                    value="{{ advanced_feature.order }}">
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                    name="advanced_feature_active_{{ loop.index }}" {% if advanced_feature.active
+                                    %}checked{% endif %}>
+                                <label class="form-check-label">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-warning">Gelişmiş Özellikleri Güncelle</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Yeni Gelişmiş Özellik Ekle -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Yeni Gelişmiş Özellik Ekle</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_advanced_features_add') }}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Başlık:</label>
+                            <input type="text" class="form-control" name="new_title"
+                                placeholder="Gelişmiş özellik başlığı" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Sıra:</label>
+                            <input type="number" class="form-control" name="new_order" placeholder="Sıra numarası"
+                                min="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Açıklama:</label>
+                    <textarea class="form-control" name="new_description" rows="3"
+                        placeholder="Gelişmiş özellik açıklaması" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="new_active" checked>
+                        <label class="form-check-label">Aktif</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Gelişmiş Özellik Ekle</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

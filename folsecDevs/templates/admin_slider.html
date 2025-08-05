@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Slider Yönetimi - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Slider Yönetimi</h2>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary mb-3">← Admin Panel'e Dön</a>
+
+    <!-- Mevcut Slider'ları Düzenle -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Mevcut Slider'ları Düzenle</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_slider_update') }}" enctype="multipart/form-data">
+                <div class="row">
+                    {% for slide in slides %}
+                    <div class="col-md-4">
+                        <h6>Slide {{ slide.order }}</h6>
+                        <input type="hidden" name="slide_id_{{ loop.index }}" value="{{ slide.id }}">
+                        <div class="mb-3">
+                            <label class="form-label">Başlık:</label>
+                            <input type="text" class="form-control" name="slide_title_{{ loop.index }}"
+                                value="{{ slide.title }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mevcut Resim:</label><br>
+                            <img src="{{ url_for('static', filename=slide.image_url) }}" class="img-thumbnail"
+                                style="max-width: 100px;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Yeni Resim:</label>
+                            <input type="file" class="form-control" name="slide_image_{{ loop.index }}"
+                                accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="slide_active_{{ loop.index }}" {%
+                                    if slide.active %}checked{% endif %}>
+                                <label class="form-check-label">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-warning">Slider'ları Güncelle</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Yeni Slider Ekle -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Yeni Slider Ekle</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_slider_add') }}" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Başlık:</label>
+                            <input type="text" class="form-control" name="new_title" placeholder="Slider başlığı"
+                                required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Sıra:</label>
+                            <input type="number" class="form-control" name="new_order" placeholder="Slider sırası"
+                                min="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Resim Seç:</label>
+                    <input type="file" class="form-control" name="new_image" accept="image/*" required>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="new_active" checked>
+                        <label class="form-check-label">Aktif</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Slider Ekle</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

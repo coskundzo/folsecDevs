@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Folsec Bilişim Sistemleri{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Bootstrap Icons (eğer kullanıyorsan) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <header style="background-color: white;">
+        {% if session.get('username') %}
+        <div class="d-flex align-items-center justify-content-center ms-3 mt-2" style="background-color:white">
+            <span class="badge rounded-pill bg-primary me-2" style="font-size:1rem; padding: 0.6em 1em;">
+                <i class="bi bi-person-circle ms-4" style="align-items: right;"></i>
+                {{ session['username'] }}
+            </span>
+            <!-- Admin paneli sadece admin kullanıcılara göster -->
+            {% if session.get('is_admin') %}
+            <a href="{{ url_for('admin') }}" class="btn btn-warning btn-sm me-2">Admin Panel</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+        {% else %}
+        <div class="topbar">
+            <div class="auth-links">
+                <i class="fa-solid fa-user"></i> <a href="{{ url_for('login') }}">Login</a>
+                <span>or</span>
+                <i class="fa-solid fa-user-plus"></i> <a href="{{ url_for('signup') }}">Signup</a>
+            </div>
+        </div>
+        {% endif %}
+
+        <nav class="appbar">
+            <div class="logo-area">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Folsec Bilişim Sistemleri Logo"
+                    class="logo-img">
+            </div>
+
+            <ul class="menu">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="#">Videos</a></li>
+                <li><a href="#">Screens</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Demo</a></li>
+                <li><a href="#">Help</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">About Us</a></li>
+            </ul>
+
+            <div class="right-area">
+                <img src="https://flagcdn.com/24x18/gb.png" alt="English" class="flag">
+                <span class="lang">English</span>
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search search-icon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-auto text-center py-3">
+        <p>&copy; 2025 Folsec. Tüm hakları saklıdır.</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

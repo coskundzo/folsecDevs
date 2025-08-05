@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Özelliklerimiz - Folsec{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-5">What Features We Offering</h1>
+
+    <div class="row g-4">
+        {% for feature in features %}
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center p-4 h-100">
+                <div class="feature-icon mb-3">
+                    <img src="{{ url_for('static', filename=feature.icon_url) }}" alt="{{ feature.title }}"
+                        class="img-fluid" style="max-width: 150px;">
+                </div>
+                <h4 style="color: #666; font-size: 1.1rem;">{{ feature.title }}</h4>
+                <p class="text-muted small">{{ feature.description }}</p>
+                <a href="#" class="text-primary small">→ Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="info-box p-4 border" style="border: 2px dashed #ccc; background-color: #f8f9fa;">
+                <p class="text-center mb-0 small text-muted">
+                    The Folsec GDPR law provides for the regular control, management and reporting of the competences in
+                    the common sharing areas in accordance with Article 3 <strong>"Technical measures related to
+                        personal data security"</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
